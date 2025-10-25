@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrusel de Imágenes - Bryan Ron Verdesoto</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .carrusel {
+      position: relative;
+      width: 80%;
+      max-width: 600px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .imagenes {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .imagenes img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .boton {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      font-size: 2em;
+      cursor: pointer;
+      padding: 0 15px;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .boton:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    #prev {
+      left: 10px;
+    }
+
+    #next {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carrusel">
+    <div class="imagenes" id="imagenes">
+      <img src="https://picsum.photos/id/1018/600/400" alt="Imagen 1">
+      <img src="https://picsum.photos/id/1015/600/400" alt="Imagen 2">
+      <img src="https://picsum.photos/id/1019/600/400" alt="Imagen 3">
+      <img src="https://picsum.photos/id/1025/600/400" alt="Imagen 4">
+    </div>
+    <button class="boton" id="prev">&#10094;</button>
+    <button class="boton" id="next">&#10095;</button>
+  </div>
+
+  <script>
+    const imagenes = document.getElementById('imagenes');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const total = imagenes.children.length;
+    let index = 0;
+
+    function mostrarImagen() {
+      imagenes.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    next.addEventListener('click', () => {
+      index = (index + 1) % total;
+      mostrarImagen();
+    });
+
+    prev.addEventListener('click', () => {
+      index = (index - 1 + total) % total;
+      mostrarImagen();
+    });
+  </script>
+
+</body>
+</html>
